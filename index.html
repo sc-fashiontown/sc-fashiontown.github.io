@@ -3,29 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>신천패션타운 지도 | 시흥 신천패션타운 매장 안내</title>
-  <meta name="description" content="시흥 신천패션타운 골목상권 지도. 스포츠·아웃도어·골프·의류 매장의 위치, 전화번호, 영업시간을 확인하세요.">
-  <link rel="canonical" href="https://sc-fashiontown.github.io/map/">
+  <title>신천패션타운 | 시흥 신천동 매장 안내</title>
+  <meta name="description" content="경기도 시흥시 신천동 신천패션타운의 스포츠, 아웃도어, 골프, 의류 매장을 이름과 판매 품목으로 검색하고 지도에서 위치를 확인하세요.">
+  <meta name="naver-site-verification" content="b18993064bd8dfbd43aeecc750ec2a7472aa6005">
+  <link rel="canonical" href="https://sc-fashiontown.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="신천패션타운 골목상권 지도">
-  <meta property="og:description" content="시흥 신천패션타운 매장 위치와 영업 정보를 지도에서 확인하세요.">
-  <meta property="og:url" content="https://sc-fashiontown.github.io/map/">
+  <meta property="og:site_name" content="신천패션타운">
+  <meta property="og:title" content="신천패션타운 | 시흥 신천동 매장 안내">
+  <meta property="og:description" content="수인로를 따라 모인 스포츠, 아웃도어, 골프, 의류 매장을 찾아보세요.">
+  <meta property="og:url" content="https://sc-fashiontown.github.io/">
   <meta property="og:image" content="https://sc-fashiontown.github.io/map/map-illustration.png">
-  <meta http-equiv="refresh" content="0; url=https://sc-fashiontown.github.io/map/">
+  <meta name="theme-color" content="#edf3ef">
   <style>
-    body { margin: 0; padding: clamp(2rem, 9vw, 6rem) 1.25rem; background: #f6f1e6; color: #2b2620; font: 1rem/1.6 system-ui, sans-serif; }
-    main { max-width: 34rem; margin: auto; padding: clamp(1.5rem, 6vw, 3rem); background: #fffdf8; border: 1px solid #d8cfb8; border-radius: 1rem; }
-    h1 { margin: 0; font-size: clamp(1.65rem, 6vw, 2.4rem); }
-    a { display: inline-block; padding: .65rem 1rem; border-radius: .5rem; background: #245c42; color: #fff; font-weight: 700; }
-    a:focus-visible { outline: 2px solid #245c42; outline-offset: 3px; }
+    :root { color-scheme:light; --ink:#173229; --green:#005943; --muted:#4f665d; --paper:#edf3ef; --line:#d9e4df; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:Pretendard, 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif; line-height:1.55; }
+    main { width:min(100% - 36px, 1120px); margin:auto; padding:clamp(18px,5vw,64px) 0 40px; }
+    h1,h2,p { margin:0; }
+    a { color:inherit; }
+    button,input { font:inherit; color:inherit; }
+    :focus-visible { outline:3px solid #267c61; outline-offset:4px; }
+    [hidden] { display:none !important; }
+    .hero { display:grid; gap:clamp(20px,5vw,64px); align-items:center; margin-bottom:32px; }
+    .art { position:relative; height:clamp(166px,32vw,370px); border-radius:20px; background:#e7e4cb url('/map/map-illustration.png') 50% 44% / cover; }
+    .pin { width:52px; height:52px; border:2px solid white; background:var(--green); color:#ffda62; display:grid; place-items:center; position:absolute; top:49%; left:50%; transform:translate(-50%,-58%) rotate(-45deg); border-radius:50% 50% 50% 5px; box-shadow:0 5px 12px #17322944; }
+    .pin span { transform:rotate(45deg); position:relative; margin-top:4px; width:20px; height:16px; border-radius:2px; background:currentColor; }
+    .pin span::before { content:''; position:absolute; width:10px; height:8px; border:2px solid currentColor; border-bottom:0; border-radius:6px 6px 0 0; left:5px; bottom:100%; }
+    .location { font-size:.9rem; font-weight:700; color:var(--green); }
+    h1 { font-size:clamp(2rem,6vw,4rem); letter-spacing:-.07em; line-height:1.15; margin:6px 0 12px; }
+    .description { color:var(--muted); }
+    .map-link { display:inline-flex; justify-content:center; align-items:center; gap:10px; min-height:50px; padding:10px 22px; margin-top:18px; text-decoration:none; color:white; background:var(--green); border-radius:10px; font-weight:750; }
+    .map-link:hover { background:#004634; }
+    .map-link span { color:#ffda62; font-size:1.2rem; }
+    .directory { max-width:880px; margin:auto; background:white; padding:clamp(16px,4vw,34px); border-radius:18px; }
+    .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:13px; }
+    h2 { font-size:1.35rem; letter-spacing:-.03em; }
+    .status,.message { font-size:.9rem; color:var(--muted); }
+    .search { position:relative; }
+    .search input { display:block; width:100%; min-width:0; background:#f1f5f3; border:1px solid var(--line); border-radius:9px; min-height:48px; padding:10px 44px 10px 13px; font-size:16px; }
+    .search input::placeholder { color:var(--muted); }
+    .clear { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:44px; height:44px; border:0; background:transparent; cursor:pointer; font-size:24px; }
+    .stores { list-style:none; margin:8px 0 0; padding:0; }
+    .stores li { border-bottom:1px solid var(--line); }
+    .store { display:grid; grid-template-columns:52px minmax(0,1fr) 14px; gap:12px; align-items:center; padding:10px 0; text-decoration:none; }
+    .store:hover strong { color:var(--green); text-decoration:underline; }
+    .thumb { width:52px; height:52px; display:block; border-radius:7px; overflow:hidden; background:#e8eeeb; }
+    .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .store strong,.products { display:block; overflow-wrap:anywhere; }
+    .products { color:var(--muted); font-size:.85rem; }
+    .chevron { color:var(--green); font-size:1.25rem; }
+    .toggle { margin:12px auto 0; display:block; min-height:44px; padding:4px 16px; border:0; background:transparent; font-weight:700; color:var(--green); cursor:pointer; }
+    .toggle:hover { text-decoration:underline; }
+    .message { padding:12px 0; }
+    @media (min-width:740px) {
+      .hero { grid-template-columns:1fr 1fr; }
+      .art { grid-column:2; grid-row:1; }
+      .intro { grid-column:1; grid-row:1; padding-left:clamp(0px,2vw,32px); }
+    }
+    @media (max-width:739px) { .map-link { width:100%; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>신천패션타운</h1>
-    <p>시흥 신천패션타운 매장 지도로 이동합니다.</p>
-    <a href="/map/">신천패션타운 지도 열기</a>
+    <header class="hero">
+      <div class="art" role="img" aria-label="신천패션타운 골목 지도 일러스트"><div class="pin" aria-hidden="true"><span></span></div></div>
+      <div class="intro">
+        <p class="location">경기도 시흥시 신천동</p>
+        <h1>신천패션타운</h1>
+        <p class="description">스포츠부터 아웃도어, 골프, 일상복까지<br>수인로를 따라 모인 매장을 둘러보세요.</p>
+        <a class="map-link" href="/map/"><span aria-hidden="true">⌖</span> 매장 지도 열기</a>
+      </div>
+    </header>
+    <section class="directory" aria-labelledby="directory-title">
+      <div class="section-head">
+        <h2 id="directory-title">매장 찾기</h2>
+        <p class="status" id="status" role="status"></p>
+      </div>
+      <div class="search" hidden>
+        <input id="query" type="text" inputmode="search" autocomplete="off" aria-label="매장명 또는 판매 품목 검색" placeholder="매장명 또는 판매 품목 검색">
+        <button class="clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <p class="message" id="message" hidden></p>
+      <ul class="stores" id="stores"></ul>
+      <button class="toggle" type="button" aria-controls="stores" aria-expanded="false" hidden></button>
+      <noscript><p class="message"><a href="/map/">지도에서 매장 목록 보기</a></p></noscript>
+    </section>
   </main>
+  <script type="module">
+    const mapUrl = new URL('/map/', location.origin);
+    const query = document.querySelector('#query');
+    const list = document.querySelector('#stores');
+    const message = document.querySelector('#message');
+    const status = document.querySelector('#status');
+    const toggle = document.querySelector('.toggle');
+    const clear = document.querySelector('.clear');
+    const collator = new Intl.Collator('ko', { numeric:true });
+    let allStores = [];
+    let featured = [];
+    let expanded = false;
+
+    function pickStores(stores) {
+      const pool = [...stores];
+      const count = Math.min(3, pool.length);
+      for (let index = 0; index < count; index += 1) {
+        const chosen = index + Math.floor(Math.random() * (pool.length - index));
+        [pool[index], pool[chosen]] = [pool[chosen], pool[index]];
+      }
+      return pool.slice(0, count);
+    }
+
+    function normalize(value) {
+      return (typeof value === 'string' ? value : '').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s+/g, '');
+    }
+
+    function parsePhoto(path) {
+      try { return new URL(path, mapUrl); }
+      catch { return null; }
+    }
+
+    function storeRow(store) {
+      const item = document.createElement('li');
+      const anchor = document.createElement('a');
+      anchor.className = 'store';
+      const url = new URL(mapUrl);
+      const short = /^store-(\d+)$/.exec(store.id);
+      if (short) url.searchParams.set('s', short[1]);
+      else url.searchParams.set('store', store.id);
+      anchor.href = url.href;
+
+      const thumbnail = document.createElement('span');
+      thumbnail.className = 'thumb';
+      thumbnail.setAttribute('aria-hidden', 'true');
+      const photo = typeof store.image === 'string' && store.image.trim() && parsePhoto(store.image);
+      if (photo && ['https:', 'http:'].includes(photo.protocol)) {
+        const image = document.createElement('img');
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('error', () => image.remove(), { once:true });
+        image.src = photo.href;
+        thumbnail.append(image);
+      }
+
+      const text = document.createElement('span');
+      const title = document.createElement('strong');
+      title.textContent = store.name;
+      text.append(title);
+      if (typeof store.products === 'string' && store.products.trim()) {
+        const products = document.createElement('span');
+        products.className = 'products';
+        products.textContent = store.products;
+        text.append(products);
+      }
+      const arrow = document.createElement('span');
+      arrow.className = 'chevron';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '›';
+      anchor.append(thumbnail, text, arrow);
+      item.append(anchor);
+      return item;
+    }
+
+    function render() {
+      const terms = query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+      const searching = terms.length > 0;
+      const visible = searching
+        ? allStores.filter(store => terms.every(term => store.key.includes(term)))
+        : expanded ? allStores : featured;
+      status.textContent = searching ? '검색 결과 ' + visible.length + '곳' : '전체 ' + allStores.length + '곳';
+      message.hidden = visible.length !== 0;
+      message.textContent = searching ? '검색 결과가 없습니다. 매장 이름이나 다른 판매 품목으로 찾아보세요.' : '등록된 매장이 없습니다.';
+      list.replaceChildren(...visible.map(storeRow));
+      clear.hidden = query.value === '';
+      toggle.hidden = searching || allStores.length <= featured.length;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '목록 접기' : allStores.length + '곳 모두 보기';
+    }
+
+    query.addEventListener('input', render);
+    clear.addEventListener('click', () => {
+      query.value = '';
+      render();
+      query.focus();
+    });
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+      if (expanded) list.querySelector('a')?.focus();
+      else toggle.focus();
+    });
+
+    status.textContent = '불러오는 중';
+    try {
+      const response = await fetch(new URL('data.json', mapUrl), { cache:'no-cache' });
+      if (!response.ok) throw new Error('Store data unavailable');
+      const data = await response.json();
+      allStores = data.stores
+        .filter(store => typeof store?.id === 'string' && store.id && typeof store.name === 'string' && store.name.trim())
+        .map(store => ({ ...store, key:normalize(store.name) + ' ' + normalize(store.products) }))
+        .sort((a,b) => collator.compare(a.name,b.name));
+      featured = pickStores(allStores);
+      document.querySelector('.search').hidden = allStores.length === 0;
+      render();
+    } catch {
+      status.textContent = '';
+      message.hidden = false;
+      const fallback = Object.assign(document.createElement('a'), { href:mapUrl.href, textContent:'지도에서 매장 보기' });
+      message.replaceChildren('매장 목록을 불러오지 못했습니다. ', fallback);
+    }
+  </script>
 </body>
 </html>
